@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Usuario - App CRUD</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1><i class="fas fa-list"></i> Listas de <%= usuario.nombre %></h1>
+                    <p><i class="fas fa-envelope"></i> <%= usuario.email %></p>
+                </div>
+                <div class="role-switch">
+                    <% if(usuario) { %>
+                        <span>Usuario: <strong><%= usuario.email %></strong></span>
+                        <span>Rol: <strong><%= rol %></strong></span>
+                        <% if(rol === 'admin') { %>
+                            <a class="btn btn-info" href="/admin">Panel Admin</a>
+                        <% } %>
+                        <a class="btn btn-warning" href="/user-dashboard">Mi Panel</a>
+                        <a class="btn btn-danger" href="/logout">Cerrar Sesión</a>
+                    <% } %>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="btn-container">
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver a Usuarios
+                </a>
+                <a href="/editar-usuario/<%= usuario.id %>" class="btn btn-warning">
+                    <i class="fas fa-user-edit"></i> Editar Usuario
+                </a>
+            </div>
+
+            <!-- Formulario para crear lista -->
+            <div class="form-container" style="margin-bottom: 30px;">
+                <h2><i class="fas fa-plus-circle"></i> Crear Nueva Lista</h2>
+                <form action="/guardar-lista" method="POST" class="form">
+                    <input type="hidden" name="id_usuario" value="<%= usuario.id %>">
+                    
+                    <div class="form-group">
+                        <label for="titulo"><i class="fas fa-heading"></i> Título de la Lista</label>
+                        <input type="text" id="titulo" name="titulo" placeholder="Ej: Tareas del mes" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion"><i class="fas fa-align-left"></i> Descripción</label>
+                        <textarea id="descripcion" name="descripcion" placeholder="Describe el propósito de esta lista..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Crear Lista
+                    </button>
+                </form>
+            </div>
+
+            <hr>
+
+            <!-- Listado de listas del usuario -->
+            <h2><i class="fas fa-list-check"></i> Mis Listas</h2>
+
+            <% if(listas && listas.length > 0) { %>
+                <div class="listas-container">
+                    <% listas.forEach(lista => { %>
+                        <div class="lista-card">
+                            <div class="lista-header">
+                                <h3><i class="fas fa-tasks"></i> <%= lista.titulo %></h3>
+                                <div class="lista-actions">
+                                    <a href="/editar-lista/<%= lista.id %>" class="btn btn-warning btn-small">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </a>
+                                    <a href="/eliminar-lista/<%= lista.id %>" class="btn btn-danger btn-small" onclick="return confirm('¿Eliminar esta lista?');">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </a>
+                                </div>
+                            </div>
+                            <% if(lista.descripcion) { %>
+                                <p class="lista-description"><%= lista.descripcion %></p>
+                            <% } %>
+                            <p class="lista-fecha">
+                                <i class="fas fa-calendar-alt"></i>
+                                Creada: <%= new Date(lista.fecha_creacion).toLocaleDateString('es-ES') %>
+                            </p>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No hay listas aún</h3>
+                    <p>Crea tu primera lista usando el formulario arriba</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

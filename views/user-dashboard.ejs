@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - Usuario</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1><i class="fas fa-user-circle"></i> Mi Panel</h1>
+                    <p>Panel de usuario — accede a tu perfil o a tus listas.</p>
+                </div>
+                <div class="role-switch">
+                    <% if(usuario) { %>
+                        <span>Usuario: <strong><%= usuario.email %></strong></span>
+                        <span>Rol: <strong><%= usuario.rol %></strong></span>
+                        <a class="btn btn-primary" href="/">Volver al Inicio</a>
+                        <% if(usuario.rol === 'admin') { %>
+                            <a class="btn btn-info" href="/admin">Panel Admin</a>
+                        <% } %>
+                        <a class="btn btn-danger" href="/logout">Cerrar Sesión</a>
+                    <% } %>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="form-container">
+                <h2>Acciones rápidas</h2>
+                <p>Desde aquí puedes acceder a tu perfil o ver las listas que has creado.</p>
+                <div class="btn-container">
+                    <a class="btn btn-info" href="/">Ver usuarios</a>
+                    <a class="btn btn-primary" href="/crear-usuario">Crear nuevo usuario</a>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <i class="fas fa-user-check"></i>
+                <h3>Tu sesión actual: <%= usuario ? usuario.rol : 'no autenticado' %></h3>
+                <p>Si quieres ver el panel de administración, cambia el rol a administrador.</p>
+                
+                <div class="btn-container" style="justify-content: center; margin-top: 30px;">
+                    <% if(usuario && usuario.rol === 'user') { %>
+                        <a href="/cambiar-rol/admin" class="btn btn-primary">
+                            <i class="fas fa-shield-alt"></i> Cambiar a Administrador
+                        </a>
+                    <% } else if(usuario && usuario.rol === 'admin') { %>
+                        <a href="/cambiar-rol/user" class="btn btn-warning">
+                            <i class="fas fa-user"></i> Cambiar a Usuario Normal
+                        </a>
+                        <a href="/admin" class="btn btn-info">
+                            <i class="fas fa-cog"></i> Ir a Panel Admin
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - App CRUD</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div>
+                    <h1><i class="fas fa-shield-alt"></i> Panel de Administración</h1>
+                    <p>Visión general del sistema: usuarios y listas</p>
+                </div>
+                <div class="role-switch">
+                    <% if(usuario) { %>
+                        <span>Usuario: <strong><%= usuario.email %></strong></span>
+                        <span>Rol: <strong><%= usuario.rol %></strong></span>
+                        <a class="btn btn-primary" href="/">Volver al Inicio</a>
+                        <a class="btn btn-warning" href="/user-dashboard">Mi Panel</a>
+                        <a class="btn btn-danger" href="/logout">Cerrar Sesión</a>
+                    <% } %>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="summary">
+                <h2>Usuarios</h2>
+                <% if(usuarios && usuarios.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Email</th>
+                                    <th>Listas</th>
+                                    <th>Fecha Creación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% usuarios.forEach(u => { %>
+                                    <tr>
+                                        <td><%= u.id %></td>
+                                        <td><%= u.nombre %></td>
+                                        <td><%= u.email %></td>
+                                        <td><%= u.listas_count %></td>
+                                        <td><%= new Date(u.fecha_creacion).toLocaleDateString('es-ES') %></td>
+                                        <td>
+                                            <a class="btn btn-info btn-small" href="/usuario/<%= u.id %>"><i class="fas fa-eye"></i> Ver</a>
+                                            <a class="btn btn-warning btn-small" href="/editar-usuario/<%= u.id %>"><i class="fas fa-edit"></i> Editar</a>
+                                            <a class="btn btn-danger btn-small" href="/eliminar-usuario/<%= u.id %>" onclick="return confirm('Eliminar usuario y todas sus listas?');"><i class="fas fa-trash"></i> Eliminar</a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No hay usuarios</h3>
+                    </div>
+                <% } %>
+            </section>
+
+            <hr>
+
+            <section class="recent-listas">
+                <h2>Listas recientes</h2>
+                <% if(listas && listas.length > 0) { %>
+                    <div class="listas-container">
+                        <% listas.forEach(lista => { %>
+                            <div class="lista-card">
+                                <h3><%= lista.titulo %></h3>
+                                <p><%= lista.descripcion || '' %></p>
+                                <p class="lista-fecha">Usuario: <%= lista.id_usuario %> • <%= new Date(lista.fecha_creacion).toLocaleDateString('es-ES') %></p>
+                                <div class="lista-actions">
+                                    <a class="btn btn-warning btn-small" href="/editar-lista/<%= lista.id %>"><i class="fas fa-edit"></i> Editar</a>
+                                    <a class="btn btn-danger btn-small" href="/eliminar-lista/<%= lista.id %>" onclick="return confirm('Eliminar esta lista?');"><i class="fas fa-trash"></i> Eliminar</a>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No hay listas recientes</h3>
+                    </div>
+                <% } %>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
